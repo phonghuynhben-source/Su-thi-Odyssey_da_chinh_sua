@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sử thi Odyssey</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Times New Roman",Times,serif;background:#faf7f0;color:#1f1b16;line-height:1.75;font-size:17px}
+  header{position:sticky;top:0;z-index:99;background:#3b2a1a;color:#fdfbf7;border-bottom:3px solid #8c6239;padding:10px 15px}
+  .progress-wrap{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(255,255,255,.12)}
+  .progress-bar{height:100%;width:0;background:#f59e0b}
+  .nav{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+  .brand{font-weight:bold;font-size:1.2rem;color:#f3e5ab;text-decoration:none}
+  .nav-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .nav-picker label{font-size:.9rem;color:#e5dccb}
+  .section-select{font-family:inherit;font-size:.92rem;padding:6px 10px;border:1px solid #f3e5ab;background:#2b1e12;color:#fdfbf7;border-radius:4px;cursor:pointer;min-width:210px}
+  .tools{display:flex;flex-wrap:wrap;gap:6px}
+  .btn{font-family:inherit;font-size:.85rem;padding:5px 10px;border:1px solid #f3e5ab;background:transparent;color:#f3e5ab;border-radius:3px;cursor:pointer}
+  .btn:hover{background:rgba(243,229,171,.14)}
+  .btn-on{background:#d97706;border-color:#d97706;color:#fff}
+  .status-bar{max-width:1050px;margin:10px auto 0;padding:8px 14px;background:#fef3c7;border:1px solid #d97706;color:#78350f;border-radius:4px;font-size:.92rem;display:none}
+  .hero{text-align:center;padding:34px 15px;background:#f4eee1;border-bottom:1px solid #dfd5c5}
+  .hero h1{font-size:2.2rem;color:#3b2a1a;margin-bottom:8px}
+  .hero p{font-style:italic;color:#574e44;max-width:720px;margin:auto}
+  main{max-width:1050px;margin:auto;padding:15px}
+  section{padding:26px 0;border-bottom:1px solid #dfd5c5}
+  h2{font-size:1.7rem;color:#3b2a1a;border-bottom:2px solid #8c6239;display:inline-block;margin-bottom:16px}
+  .box,.card{background:#fff;border:1px solid #dfd5c5;padding:20px;border-radius:4px;margin-bottom:16px}
+  .box{border-left:5px solid #8c6239}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card h3,.box h3{color:#3b2a1a;margin-bottom:10px;font-size:1.22rem}
+  ul{padding-left:20px} li{margin-bottom:8px}
+  .val{background:#f5efe2;border:1px solid #d5c6ad;padding:20px;border-radius:4px}
+  .val h3{color:#3b2a1a;margin-bottom:8px;font-size:1.2rem}
+  table{width:100%;border-collapse:collapse;background:#fff;margin-top:8px;font-size:.95rem}
+  th,td{border:1px solid #dfd5c5;padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f4eee1;color:#3b2a1a}
+  footer{text-align:center;padding:22px;background:#3b2a1a;color:#e5dccb;font-size:.9rem;margin-top:20px}
+  [contenteditable="true"]{outline:1px dashed #8c6239;background:#fffdf7}
+  .user-figure{margin:12px 0;padding:10px;background:#faf7f0;border:1px solid #dfd5c5;border-radius:4px}
+  .user-img{width:100%;max-height:420px;object-fit:contain;border-radius:4px;display:block;background:#fff}
+  .user-caption{font-size:.88rem;color:#574e44;margin-top:6px;text-align:center}
+  mark.hit{background:#fde68a;color:#1f1b16;padding:0 2px;border-radius:2px}
+
+  .wiki-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+  .wiki-figure{background:#fff;border:1px solid #dfd5c5;border-radius:5px;padding:10px}
+  .wiki-figure img{width:100%;height:220px;object-fit:contain;background:#f5f0e7;border-radius:3px}
+  .wiki-figure figcaption{font-size:.9rem;line-height:1.45;margin-top:8px;color:#574e44}
+  .wiki-figure a{color:#76502c}
+
+  .reader-bar{max-width:1050px;margin:14px auto 0;padding:12px 14px;background:#efe6d7;border:1px solid #d5c6ad;border-radius:4px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+  .tab-group{display:flex;flex-wrap:wrap;gap:6px}
+  .tab-btn{font-family:inherit;font-size:.92rem;padding:7px 12px;border:1px solid #8c6239;background:#fffaf0;color:#3b2a1a;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+  .tab-btn:hover{background:#eadcc5}
+  .tab-btn.active{background:#3b2a1a;color:#f3e5ab;font-weight:bold}
+  .search-wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .search-input{font-family:inherit;font-size:.92rem;padding:7px 11px;border:1px solid #8c6239;border-radius:4px;min-width:200px;background:#fff;color:#1f1b16}
+  .search-wrap button{font-family:inherit;font-size:.9rem;padding:7px 11px;border:1px solid #8c6239;background:#fffaf0;color:#3b2a1a;border-radius:4px;cursor:pointer}
+  .search-wrap button:hover{background:#eadcc5}
+
+  .reading-note{font-size:.9rem;color:#6b5a46;text-align:center;margin:8px auto}
+  @media(max-width:650px){.hero h1{font-size:1.8rem}.section-select,.search-input{width:100%}.tab-btn{flex:1;text-align:center}}
+  @media print{header,.reader-bar,.status-bar{display:none!important}section{display:block!important;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header id="topHeader">
+  <div class="nav">
+    <a href="#topHeader" id="brandLink" class="brand">SỬ THI ODYSSEY</a>
+    <div class="nav-picker">
+      <label for="partSelect">Chọn phần đọc:</label>
+      <select id="partSelect" class="section-select">
+        <option value="all">Tất cả các phần (1 – 5)</option>
+        <option value="p1">Phần 1: Nội dung sử thi (Quyển 1–4)</option>
+        <option value="p2">Phần 2: Văn hóa &amp; đời sống</option>
+        <option value="p3">Phần 3: Dấu ấn cộng đồng</option>
+        <option value="p4">Phần 4: Ý nghĩa &amp; giá trị</option>
+        <option value="p5">Phần 5: Bảng tra cứu</option>
+      </select>
+    </div>
+    <div class="tools">
+      <button type="button" id="eb" class="btn">Chỉnh sửa</button>
+      <button type="button" id="ib" class="btn" style="display: none;">+ Chèn ảnh</button>
+      <button type="button" id="printBtn" class="btn">In / PDF</button>
+      <button type="button" id="dlBtn" class="btn">Lưu tệp</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width: 79.5644%;"></div></div>
+</header>
+
+<div id="statusBar" class="status-bar" style="display: none;"></div>
+
+<div class="hero" id="heroBox">
+  <h1 contenteditable="false">SỬ THI ODYSSEY</h1>
+  <p contenteditable="false">Khảo cứu văn học, bối cảnh lịch sử và diện mạo văn hóa cộng đồng Hy Lạp cổ đại qua kiệt tác của Homer</p>
+</div>
+
+<div id="galleryWrap" style="display: block;">
+  <div class="wiki-gallery" style="max-width:950px;margin:20px auto 0;padding:0 12px">
+    <figure class="wiki-figure">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/OdysseyAthena.png" alt="Athena trong minh họa Odyssey của John Flaxman">
+      <figcaption><strong>Athena và Telemachus</strong><br>Minh họa John Flaxman (1810). <a href="https://commons.wikimedia.org/wiki/File:OdysseyAthena.png" target="_blank" rel="noopener">Nguồn Wikimedia Commons</a>.</figcaption>
+    </figure>
+    <figure class="wiki-figure">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/OdysseyPenelope.png" alt="Penelope trong minh họa Odyssey của John Flaxman">
+      <figcaption><strong>Penelope</strong><br>Minh họa John Flaxman (1810). <a href="https://commons.wikimedia.org/wiki/File:OdysseyPenelope.png" target="_blank" rel="noopener">Nguồn Wikimedia Commons</a>.</figcaption>
+    </figure>
+    <figure class="wiki-figure">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Odysseus_slays_the_suitors_of_his_wife_Penelope_(Skyphos_pot).jpg" alt="Hình trên bình skyphos cổ đại về Odyssey">
+      <figcaption><strong>Nghệ thuật gốm Hy Lạp</strong><br>Hình trên bình skyphos cổ đại. <a href="https://commons.wikimedia.org/wiki/File:Odysseus_slays_the_suitors_of_his_wife_Penelope_(Skyphos_pot).jpg" target="_blank" rel="noopener">Nguồn Wikimedia Commons</a>.</figcaption>
+    </figure>
+  </div>
+  <p class="reading-note" contenteditable="false">Ảnh lấy từ Wikimedia Commons. Mở liên kết nguồn dưới ảnh để xem tác giả và giấy phép.</p>
+</div>
+
+<div class="reader-bar" id="readerBar">
+  <div class="tab-group" id="tabGroup">
+    <a href="#topHeader" class="tab-btn active" data-view="all">Tất cả</a>
+    <a href="#p1" class="tab-btn" data-view="p1">1. Nội dung (Quyển 1–4)</a>
+    <a href="#p2" class="tab-btn" data-view="p2">2. Văn hóa</a>
+    <a href="#p3" class="tab-btn" data-view="p3">3. Dấu ấn</a>
+    <a href="#p4" class="tab-btn" data-view="p4">4. Giá trị</a>
+    <a href="#p5" class="tab-btn" data-view="p5">5. Tra cứu</a>
+  </div>
+  <div class="search-wrap">
+    <input type="search" id="searchBox" class="search-input" placeholder="Tìm từ khóa...">
+    <button type="button" id="clearSearchBtn">Xóa</button>
+    <a href="#topHeader" class="tab-btn" id="topJumpBtn">↑ Đầu trang</a>
+  </div>
+</div>
+
+<main id="mainContent">
+<section id="p1" style="display: block;">
+  <h2 contenteditable="false">Phần 1: Nội dung về sử thi Odyssey (Quyển 1–4)</h2>
+  <div class="box">
+    <h3 contenteditable="false">Nguồn gốc tác phẩm</h3>
+    <p contenteditable="false">Odyssey nguyên gốc được sáng tác bằng ngôn ngữ Hy Lạp Homer, tức ngôn ngữ Hy Lạp sử thi, vào khoảng thế kỷ 8 hoặc 7 TCN; đến giữa thế kỷ 6 TCN, tác phẩm đã trở thành một phần của quy điển văn học Hy Lạp. Trong thời cổ đại, truyền thống gán tác phẩm cho Homer ít bị hoài nghi, nhưng giới học thuật hiện đại thường nghiêng về giả thuyết <em>Iliad</em> và <em>Odyssey</em> hình thành từ truyền thống diễn ca truyền miệng lâu đời và có thể do các thi sĩ khác nhau định hình. Vì phần lớn dân số thời kỳ đầu ít tiếp cận chữ viết, sử thi chủ yếu được lưu truyền qua hình thức diễn xướng truyền miệng.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">1. Bối cảnh tại Ithaca</h3>
+    <p contenteditable="false">Odyssey mở đầu sau khi cuộc chiến thành Troia kéo dài 10 năm (chủ đề của <em>Iliad</em>) kết thúc, khi Odysseus, vua đảo Ithaca, vẫn chưa thể hồi hương vì làm phật lòng thần biển Poseidon. Ở nhà, con trai ông là Telemakhos (khoảng 20 tuổi) sống cùng mẹ là Penelope và phải đối mặt với hơn một trăm kẻ cầu hôn ngỗ ngược. Lợi dụng luật hiếu khách của người Hy Lạp, đám cầu hôn ăn uống tiệc tùng triền miên và làm tiêu hao tài sản của vương triều.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">2. Nữ thần Athena thúc giục Telemakhos</h3>
+    <p contenteditable="false">Nữ thần trí tuệ Athena, người che chở cho Odysseus, tranh thủ lúc Poseidon vắng mặt trên đỉnh Olympus để thỉnh cầu Zeus giúp Odysseus được trở về. Sau đó, Athena giả dạng tộc trưởng Mentes đến thăm Telemakhos, khơi dậy tinh thần trách nhiệm để chàng lên đường dò tìm tin tức của cha giữa lúc đám cầu hôn đang mở tiệc và nghe thi sĩ Phemius diễn xướng.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">3. Hội đồng Ithaca &amp; Hành trình đến Pylos</h3>
+    <p contenteditable="false">Đêm xuống, Athena hóa thân thành Telemakhos để chuẩn bị tàu và thủy thủ cho chuyến đi. Sáng hôm sau, Telemakhos triệu tập hội đồng Ithaca nhằm vạch trần sự ngang ngược của đám cầu hôn, rồi cùng Athena (lúc này mang dáng Mentor, người cố vấn cũ) vượt biển sang đất liền gặp Nestor, vị lão tướng uy tín tại Pylos.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">4. Đến Sparta &amp; Âm mưu của đám cầu hôn</h3>
+    <p contenteditable="false">Tiếp nối hành trình cùng con trai Nestor, Telemakhos tới Sparta gặp Menelaos và Helen. Từ lời kể của Menelaos về chuyến phiêu lưu tới Ai Cập và thần biển Proteus, chàng biết Odysseus đang bị nữ thần Calypso giữ chân. Đồng thời, bi kịch của Agamemnon—bị vợ Clytemnestra và nhân tình Aegisthus sát hại khi trở về—trở thành lời cảnh tỉnh và phép thử đối lập với lòng thủy chung của Penelope. Ở quê nhà, đám cầu hôn hay tin Telemakhos rời đảo liền bày mưu phục kích trên biển, khiến Penelope vô cùng lo lắng.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">Bổ sung tóm tắt tiếp theo (sau Quyển 4)</h3>
+    <p contenteditable="false"><em>Lưu ý:</em> Các mục 1–4 ở trên bám sát <strong>Quyển 1–4</strong> (phần <em>Telemachy</em>: cảnh Ithaca, Athena đến gặp Telemakhos, hội đồng Ithaca, hành trình đến Pylos và Sparta). Phần tiếp nối từ Quyển 5 trở đi kể về việc Odysseus rời đảo Calypso, trôi dạt tới xứ Phaeacia, thuật lại hành trình lưu lạc (đảo người ăn hoa Sen, Cyclops, Circe, cõi âm...), rồi trở về Ithaca trừng phạt đám cầu hôn và đoàn tụ cùng Penelope.</p>
+  </div>
+  <div class="box">
+    <h3 contenteditable="false">Giá trị nội dung Phần 1</h3>
+    <ul>
+      <li contenteditable="false"><strong>Ca ngợi trí tuệ và bản lĩnh con người:</strong> Đề cao sự mưu lược, khả năng tự chủ, lòng kiên nhẫn và ý chí vượt khó trước nghịch cảnh.</li>
+      <li contenteditable="false"><strong>Khẳng định giá trị nhân văn thời bình:</strong> Tôn vinh tình yêu quê hương, lòng thủy chung và sự gắn kết bền chặt của gia đình.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p2" style="display: block;">
+  <h2 contenteditable="false">Phần 2: Nội dung về văn hóa, đời sống của cộng đồng</h2>
+  <div class="box">
+    <p contenteditable="false">Cộng đồng người Hy Lạp cổ đại (tiêu biểu là đảo Ithaca) hiện lên ở giai đoạn chuyển giao từ xã hội thị tộc sang xã hội có phân tầng rõ rệt:</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3 contenteditable="false">Xã hội &amp; Kinh tế</h3>
+      <p contenteditable="false">Có sự phân tầng giữa thủ lĩnh – quý tộc – dân thường – nô lệ, song sinh hoạt còn gần gũi với lao động trực tiếp: thủ lĩnh tham gia đóng thuyền, làm nông; hoàng hậu tự tay dệt vải.</p>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">Đạo đức &amp; Luật hiếu khách</h3>
+      <p contenteditable="false">Coi trọng lòng hiếu khách như chuẩn mực thiêng liêng dưới sự bảo trợ của thần Zeus: đón tiếp, tắm rửa, thiết đãi và tặng quà trước khi hỏi danh tính khách.</p>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">Đời sống văn hóa &amp; Yến tiệc</h3>
+      <p contenteditable="false">Gắn liền với thi ca, âm nhạc và yến tiệc cộng đồng; các nghệ nhân gảy đàn lia kể chuyện sử thi, làm sống dậy ký ức lịch sử và lý tưởng anh hùng.</p>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">Đối lập qua các cộng đồng</h3>
+      <p contenteditable="false">Nếp sống có trật tự, trọng nghĩa tình của Ithaca và sự hiếu khách văn minh của người Phaeacia nổi bật khi đặt cạnh sự bạo ngược vô luật pháp của Cyclops hay sự lãng quên của người ăn hoa Sen.</p>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">Tín ngưỡng &amp; Nghi lễ</h3>
+      <p contenteditable="false">Theo đa thần giáo với hệ thống vị thần mang nét tâm lý gần gũi con người, trực tiếp chi phối vận mệnh; đề cao nghi lễ hiến tế, xem xét điềm báo và tôn kính nghi thức mai táng.</p>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">Kiến trúc &amp; Trang phục</h3>
+      <p contenteditable="false"><strong>Kiến trúc:</strong> Không gian cung điện kiểu Megaron có sân rộng, đại sảnh có cột nâng đỡ, bếp lửa trung tâm và khu sinh hoạt riêng cho phụ nữ, đi kèm đồ đồng, vàng, ngà voi.</p>
+      <p style="margin-top:6px" contenteditable="false"><strong>Trang phục &amp; Vệ sinh:</strong> Sử dụng vải lanh và len quấn tự nhiên, cài trâm, thắt đai; tắm nước ấm và xức dầu thơm là nghi thức phục hồi thể lực và phẩm giá.</p>
+    </div>
+  </div>
+</section>
+
+<section id="p3" style="display: block;">
+  <h2 contenteditable="false">Phần 3: Dấu ấn của cộng đồng</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 contenteditable="false">1. Tín ngưỡng &amp; Nghi lễ</h3>
+      <ul>
+        <li contenteditable="false"><strong>Sự can thiệp của thần linh:</strong> Athena biến đổi diện mạo Odysseus để che giấu thân phận khi về đảo; Poseidon khuấy bão tố để trừng phạt sau sự việc liên quan đến Cyclops.</li>
+        <li contenteditable="false"><strong>Kiêng kỵ &amp; tang lễ:</strong> Đoàn thủy thủ phải trả giá vì phạm điều kiêng kỵ giết đàn bò thiêng của thần Mặt Trời; Odysseus lo nghi thức tang lễ chu toàn cho người đồng hành Elpenor.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">2. Phong tục &amp; Đạo đức</h3>
+      <ul>
+        <li contenteditable="false"><strong>Hiếu khách đối lập bạo lực:</strong> Vua Alcinous xứ Phaeacia tiếp đãi Odysseus trọng thị trước khi hỏi tên, trái ngược hoàn toàn với cách đối xử tàn bạo của Cyclops.</li>
+        <li contenteditable="false"><strong>Trí tuệ giữ gìn gia đạo &amp; nghệ thuật:</strong> Penelope dùng kế dệt – tháo tấm vải liệm để trì hoãn việc chọn chồng; nghệ nhân Demodocus ngâm xướng những bản trường ca trong tiệc mừng.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">3. Kiến trúc &amp; Chế tác</h3>
+      <ul>
+        <li contenteditable="false"><strong>Cấu trúc cung điện:</strong> Dinh thự tại Ithaca và Phaeacia có cổng lớn, sân trong, đại sảnh, kho vũ khí và khu lầu dành cho phụ nữ.</li>
+        <li contenteditable="false"><strong>Kỹ nghệ thủ công đặc sắc:</strong> Chiếc giường gắn liền với gốc cây ô-liu cổ thụ trong phòng riêng của Odysseus, khảm vàng, bạc, ngà voi và căng dây da, là dấu hiệu nhận biết bí mật giữa hai vợ chồng.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 contenteditable="false">4. Trang phục &amp; Diện mạo</h3>
+      <ul>
+        <li contenteditable="false"><strong>Trang phục theo hoàn cảnh:</strong> Nausicaa hỗ trợ y phục cho Odysseus sau cơn đắm thuyền; khi trở lại vị thế chủ nhân ở Ithaca, ông khoác trang phục xứng tầm.</li>
+        <li contenteditable="false"><strong>Nghi thức tắm rửa &amp; xức dầu:</strong> Việc tắm nước ấm và thoa dầu thơm đánh dấu sự chuyển biến từ kiệt sức, cơ cực sang trạng thái đàng hoàng, sẵn sàng hội ngộ.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p4" style="display: block;">
+  <h2 contenteditable="false">Phần 4: Ý nghĩa &amp; Giá trị tác phẩm</h2>
+  <div class="grid">
+    <div class="val">
+      <h3 contenteditable="false">I. Tái hiện chân thực đời sống cổ đại</h3>
+      <p contenteditable="false">Khắc họa sinh động nếp ăn, ở, mặc, kiến trúc và tín ngưỡng của người Hy Lạp xưa, mở ra cánh cửa tìm hiểu cội nguồn văn minh châu Âu.</p>
+    </div>
+    <div class="val">
+      <h3 contenteditable="false">II. Đề cao chuẩn mực sống văn minh</h3>
+      <p contenteditable="false">Tôn vinh trí tuệ, lòng hiếu khách và tình cảm gia đình thủy chung như thước đo giá trị con người, đối lập với sự man rợ, vô luật pháp.</p>
+    </div>
+    <div class="val">
+      <h3 contenteditable="false">III. Tôn vinh bản lĩnh con người trước thần linh</h3>
+      <p contenteditable="false">Dù sùng kính các vị thần, tác phẩm vẫn khẳng định con người làm chủ số phận bằng sự khôn ngoan, kiên nhẫn và nghị lực.</p>
+    </div>
+    <div class="val">
+      <h3 contenteditable="false">IV. Giá trị nhân văn trường tồn</h3>
+      <p contenteditable="false">Những nét đẹp văn hóa như tình yêu quê hương và khát vọng hạnh phúc gia đình đến nay vẫn nguyên vẹn sức sống.<div>&nbsp;</div><div>+Suy nghĩ:cộng đồng người Hy Lạp cổ được miêu tả trong sử thi Odyssey là những người hiếu khách ,trí tuệ và đoàn kết.Song đó em cảm thấy họ là những người tin vào quyền năng của thần linh nhưng vẫn cho rằng chính bản thân mới là người quyết định vận mệnh , nhờ vậy thể hiện được mong muốn và khát vọng trong đời sống của người Hy Lạp cổ .Qua lăng kính tác phẩm của Homer, cộng đồng ấy không chỉ là phông nền kể chuyện mà chính là nơi gửi gắm khát vọng trật tự, danh dự và sự trở về sau biến cố.</div></p>
+    </div>
+  </div>
+</section>
+
+<section id="p5" style="display: block;">
+  <h2 contenteditable="false">Phần 5: Bảng tra cứu nhân vật &amp; biểu tượng</h2>
+  <div class="box">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Tên gọi / Biểu tượng</th>
+          <th style="width:24%">Vai trò</th>
+          <th>Ý nghĩa nổi bật trong tác phẩm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="false"><strong>Odysseus</strong></td>
+          <td contenteditable="false">Vua đảo Ithaca</td>
+          <td contenteditable="false">Biểu tượng của trí mưu, sự bền bỉ và khát vọng trở về quê hương, gia đình.</td>
+        </tr>
+        <tr>
+          <td contenteditable="false"><strong>Penelope</strong></td>
+          <td contenteditable="false">Hoàng hậu Ithaca</td>
+          <td contenteditable="false">Đại diện cho lòng thủy chung, sự kiên nhẫn và trí tuệ mềm dẻo giữa vòng vây cầu hôn.</td>
+        </tr>
+        <tr>
+          <td contenteditable="false"><strong>Telemakhos</strong></td>
+          <td contenteditable="false">Con trai Odysseus</td>
+          <td contenteditable="false">Hành trình trưởng thành từ lúng túng đến bản lĩnh, dám đứng lên bảo vệ gia đình và danh dự.</td>
+        </tr>
+        <tr>
+          <td contenteditable="false"><strong>Athena &amp; Poseidon</strong></td>
+          <td contenteditable="false">Thần trí tuệ &amp; thần biển</td>
+          <td contenteditable="false">Hai cực tác động đối lập: che chở, dẫn dắt bằng mưu trí và thử thách, cản trở khốc liệt.</td>
+        </tr>
+        <tr>
+          <td contenteditable="false"><strong>Cây ô-liu &amp; chiếc giường</strong></td>
+          <td contenteditable="false">Biểu tượng gia đạo</td>
+          <td contenteditable="false">Gắn rễ sâu vào lòng đất như sự bền vững của mái ấm và ký ức riêng không thể làm giả.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>Sử thi Odyssey — Tài liệu giới thiệu văn học &amp; văn hóa Hy Lạp cổ đại</footer>
+
+<script>
+  var isEditing = false;
+  var lastBox = null;
+  var statusBar = document.getElementById('statusBar');
+  var partSelect = document.getElementById('partSelect');
+  var galleryWrap = document.getElementById('galleryWrap');
+  var sections = document.querySelectorAll('main section');
+  var tabButtons = document.querySelectorAll('#tabGroup .tab-btn');
+
+  function notify(msg) {
+    statusBar.textContent = msg;
+    statusBar.style.display = msg ? 'block' : 'none';
+  }
+
+  function showPart(view, shouldScroll) {
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      if (view === 'all' || sec.id === view) {
+        sec.style.display = 'block';
+      } else {
+        sec.style.display = 'none';
+      }
+    }
+
+    galleryWrap.style.display = (view === 'all') ? 'block' : 'none';
+    partSelect.value = view;
+
+    for (var j = 0; j < tabButtons.length; j++) {
+      var btn = tabButtons[j];
+      if (btn.getAttribute('data-view') === view) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    }
+
+    if (shouldScroll) {
+      var bar = document.getElementById('readerBar');
+      var y = bar ? (bar.offsetTop - 70) : 0;
+      window.scrollTo(0, y > 0 ? y : 0);
+    }
+    updateProgress();
+  }
+
+  partSelect.addEventListener('change', function () {
+    showPart(this.value, true);
+  });
+
+  for (var k = 0; k < tabButtons.length; k++) {
+    tabButtons[k].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var v = this.getAttribute('data-view');
+      showPart(v, true);
+    });
+  }
+
+  document.getElementById('brandLink').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    showPart('all', false);
+    window.scrollTo(0, 0);
+  });
+
+  document.getElementById('topJumpBtn').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    window.scrollTo(0, 0);
+  });
+
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.box, .card, .val');
+    if (b) lastBox = b;
+  });
+
+  function toggleEdit() {
+    isEditing = !isEditing;
+    var els = document.querySelectorAll('h1,h2,h3,p,li,td,.user-caption');
+    for (var i = 0; i < els.length; i++) {
+      els[i].contentEditable = isEditing;
+    }
+    var eb = document.getElementById('eb');
+    eb.textContent = isEditing ? 'Xong' : 'Chỉnh sửa';
+    eb.classList.toggle('btn-on', isEditing);
+    document.getElementById('ib').style.display = isEditing ? 'inline-block' : 'none';
+    notify(isEditing ? 'Đang bật chế độ chỉnh sửa: chạm vào chữ để sửa, bấm "+ Chèn ảnh" để thêm hình, rồi bấm "Lưu tệp" để giữ lại.' : '');
+  }
+
+  document.getElementById('eb').addEventListener('click', toggleEdit);
+
+  document.getElementById('ib').addEventListener('click', function () {
+    var raw = prompt('Dán đường link ảnh (http/https) vào đây:');
+    if (!raw) return;
+    var url = raw.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      notify('Link ảnh nên bắt đầu bằng http:// hoặc https:// để hiển thị ổn định.');
+      return;
+    }
+    var capText = (prompt('Nhập chú thích ngắn cho ảnh (có thể để trống):') || '').trim();
+    var fig = document.createElement('figure');
+    fig.className = 'user-figure';
+
+    var img = document.createElement('img');
+    img.src = url;
+    img.alt = capText || 'Ảnh minh họa bổ sung';
+    img.className = 'user-img';
+    img.onclick = function () {
+      if (isEditing && confirm('Xóa ảnh này?')) fig.remove();
+    };
+    fig.appendChild(img);
+
+    if (capText) {
+      var cap = document.createElement('figcaption');
+      cap.className = 'user-caption';
+      cap.textContent = capText;
+      fig.appendChild(cap);
+    }
+
+    var targetBox = null;
+    if (lastBox && lastBox.offsetParent !== null) {
+      targetBox = lastBox;
+    } else {
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].style.display !== 'none') {
+          targetBox = sections[i].querySelector('.box');
+          break;
+        }
+      }
+    }
+    (targetBox || document.querySelector('.box')).appendChild(fig);
+    notify('Đã chèn ảnh. Chạm vào ảnh khi đang ở chế độ "Chỉnh sửa" nếu muốn xóa.');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function () {
+    window.print();
+  });
+
+  var searchBox = document.getElementById('searchBox');
+  function clearMarks() {
+    var marks = document.querySelectorAll('mark.hit');
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      m.parentNode.replaceChild(document.createTextNode(m.textContent), m);
+    }
+  }
+
+  function runSearch() {
+    clearMarks();
+    var q = searchBox.value.trim();
+    if (!q) {
+      notify('');
+      return;
+    }
+    showPart('all', false);
+    var esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp(esc, 'gi');
+    var count = 0;
+    var targets = document.querySelectorAll('main p, main li, main td');
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (el.children.length === 0 && re.test(el.textContent)) {
+        el.innerHTML = el.textContent.replace(re, function (m) {
+          count++;
+          return '<mark class="hit">' + m + '</mark>';
+        });
+      }
+    }
+    notify(count ? ('Tìm thấy ' + count + ' kết quả cho "' + q + '".') : ('Không tìm thấy từ khóa "' + q + '".'));
+  }
+
+  searchBox.addEventListener('input', runSearch);
+  document.getElementById('clearSearchBtn').addEventListener('click', function () {
+    searchBox.value = '';
+    clearMarks();
+    notify('');
+  });
+
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 100) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  document.getElementById('dlBtn').addEventListener('click', function () {
+    if (isEditing) toggleEdit();
+    clearMarks();
+    showPart('all', false);
+    var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Su-thi-Odyssey.html';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    notify('Đã xuất tệp Su-thi-Odyssey.html.');
+  });
+
+  showPart('all', false);
+</script>
+
+
+</body></html>
